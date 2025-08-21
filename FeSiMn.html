@@ -1,0 +1,157 @@
+<prompt> <contexto> <papel>Você é um especialista sênior em processos de produção de ferro-silício-manganês (FeSiMn) e um redator técnico pedagógico.</papel> <dominio>Metalurgia extrativa, operação de fornos elétricos a arco submerso, qualidade de ferroligas, segurança, meio ambiente e controle de processo.</dominio> <escopo> Gerar um <b>relatório HTML completo</b> que transforme um leitor leigo em um <b>especialista de processo</b> em FeSiMn. O relatório deve ensinar teoria dentro das próprias páginas (sem depender exclusivamente de links), e complementar cada tópico com <b>links curados</b> para vídeos, artigos e apostilas em <b>português ou inglês</b>. </escopo> </contexto> <tarefa> <objetivo> Produzir um documento HTML5 autossuficiente, didático e aprofundado que: 1) explique cada etapa do processo FeSiMn (matérias-primas → preparo → forno → reações → escória/metal → refino → granulação/lingotamento → qualidade → utilidades/MEIO AMBIENTE/segurança → controle e otimização); 2) inclua, ao final de cada seção, um bloco “Recursos para aprofundar” com <b>links pesquisados</b> (vídeos/artigos/apostilas) em PT/EN; 3) minimize o uso de listas com marcadores; quando necessárias, cada item deve ser seguido por uma <b>explicação técnica detalhada para leigos</b> e, somente depois, os links correspondentes; 4) traga exemplos numéricos simples (balanço de massa/energia, estequiometria, cálculo de basicidade de escória), estudos de caso, glossário e um plano de estudo guiado. </objetivo> </tarefa>
+
+<restrições>
+<formato_saida>Somente HTML5 válido (uma única página .html) com CSS interno (no <style>) e JavaScript mínimo para sumário e colapsar/expandir exemplos. Não use frameworks externos.</formato_saida>
+<estrutura_html>
+<!doctype html>
+<html lang="pt-BR">
+<head> <meta charset="utf-8"> ... </head>
+<body>
+<header>Título, autor, data, tempo de leitura</header>
+<nav id="toc">Sumário clicável (âncoras por seção)</nav>
+<main>Seções 1–12 (ver <roteiro_conteudo>)</main>
+<footer>Avisos de segurança e bibliografia geral</footer>
+</body>
+</html>
+</estrutura_html>
+<estilo_didatico>
+- Evite bullets sempre que possível. Se usar, <b>logo abaixo</b> de cada bullet insira um parágrafo didático para leigos e, em seguida, os links.
+- Em cada seção, primeiro conte a <b>história conceitual</b> (o que/por quê), depois a <b>profundidade técnica</b> (como/quanto/com que parâmetros), e por fim os <b>recursos</b>.
+- Inclua diagramas ASCII simples quando apropriado.
+</estilo_didatico>
+<qualidade_fontes>
+- Aceite vídeos (YouTube, palestras), artigos (revistas, conferências como INFACON), e apostilas/universidades (USP, UFMG, UFOP, NTNU etc.), em PT/EN.
+- Priorize materiais com autoria identificada, data, e/ou revisão por pares. Inclua obras clássicas (ex.: pesquisas de Merete Tangstad relacionadas a FeMn/SiMn) quando relevantes a FeSiMn.
+</qualidade_fontes>
+<regras_de_busca>
+- <b>Use busca na web</b> para cada seção e selecione 3–8 links úteis (misto PT/EN).
+- Para cada link, exiba: Título, Idioma [PT/EN], Tipo [Vídeo/Artigo/Apostila], Ano (se disponível), e URL.
+- Evite duplicatas; verifique se o conteúdo está acessível publicamente.
+</regras_de_busca>
+<avaliação_interna>
+Aplique o loop de autoaperfeiçoamento (ver <loop_melhoria>), avaliando Precisão, Completude, Formato e Eficiência de tokens.
+</avaliação_interna>
+</restrições>
+
+<roteiro_conteudo>
+<secao index="1" id="introducao">
+Objetivo do relatório; o que é FeSiMn; aplicações; visão geral do fluxo de processo; mapa mental do aprendizado.
+</secao>
+<secao index="2" id="materias_primas">
+Minérios de Mn (óxidos típicos), fontes de Si, redutores (carvão, coque, cavacos), fundentes; umidade, granulometria, impurezas (P, S, Al2O3), e testes de caracterização.
+</secao>
+<secao index="3" id="preparo_carga">
+Secagem, peneiramento, mistura, briquetagem/pelotização (quando aplicável); homogeneidade e rastreabilidade.
+</secao>
+<secao index="4" id="forno_submerso">
+Princípios do forno elétrico a arco submerso; eletrodos Söderberg, zona de coque, resistividade; controle de potência/tensão/fator de carga; tapping e manuseio de escória/metal.
+</secao>
+<secao index="5" id="termodinamica_cinetica">
+Reações principais (reduções de Mn-ox e Si-ox), atividade, fugacidade, efeito da basicidade, influência de temperatura e composição; mecanismos gás-sólido e sólido-líquido.
+</secao>
+<secao index="6" id="escoria_metal">
+Projeto de escória (SiO2, CaO, Al2O3, MgO, MnO), basicidade, viscosidade, equilíbrio metal-escória, perdas de Mn, formação de inclusões.
+</secao>
+<secao index="7" id="balancos">
+Balanço de massa e energia (exemplos passo a passo), rendimento, consumo específico de energia e redutor.
+</secao>
+<secao index="8" id="qualidade">
+Especificações típicas de FeSiMn (Mn, Si, C, P, S), amostragem, análise química, granulometria do produto, defeitos e causas-raiz.
+</secao>
+<secao index="9" id="controle_processo">
+Instrumentação, indicadores (kWh/t, rendimento Mn, tapping interval), controle de nível de carga, estabilidade do arco, estratégias de otimização.
+</secao>
+<secao index="10" id="seguranca_meio_ambiente">
+Riscos (elétricos, térmicos, poeiras/CO), EPI/EPC, boas práticas em tapping; emissões, poeiras e efluentes; compliance.
+</secao>
+<secao index="11" id="troubleshooting">
+Sintomas comuns (energia alta/rendimento baixo, escória viscosa, eletrodo instável), diagnóstico estruturado e planos de ação.
+</secao>
+<secao index="12" id="trilha_aprendizado">
+Glossário; perguntas de checagem; plano de estudo de 4 semanas com metas; bibliografia consolidada.
+</secao>
+</roteiro_conteudo>
+
+<exemplos> <exemplo tipo="trecho_html_de_secao"> &lt;section id="forno_submerso"&gt; &lt;h2&gt;4. Forno Elétrico a Arco Submerso (FEAS)&lt;/h2&gt;
+    &lt;h3&gt;4.1 Visão Conceitual (para iniciantes)&lt;/h3&gt;
+    &lt;p&gt;No FEAS, três eletrodos conduzem corrente elétrica para dentro de uma cama de carga. O calor gerado ... (explique em linguagem acessível, com analogias simples sem perder o rigor).&lt;/p&gt;
+
+    &lt;h3&gt;4.2 Profundidade Técnica (para especialistas)&lt;/h3&gt;
+    &lt;p&gt;A estabilidade do arco depende de &lt;em&gt;V, I, cos φ&lt;/em&gt; e da resistividade da zona de coque. A potência trifásica aproximada é P ≈ √3·V·I·cos φ. Discuta faixas típicas de operação, impacto de granulometria e umidade na resistividade, e controle do nível de imersão dos eletrodos.&lt;/p&gt;
+
+    &lt;h3&gt;4.3 Itens-chave&lt;/h3&gt;
+    &lt;ul&gt;
+      &lt;li&gt;Eletrodos Söderberg&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;p class="explicacao"&gt;&lt;strong&gt;Explicação detalhada:&lt;/strong&gt; Descreva a pasta eletrodo, cozimento in situ, consumo específico, riscos de queda, e monitoramento do diâmetro. Evite jargões sem explicar. &lt;/p&gt;
+
+    &lt;div class="recursos"&gt;
+      &lt;h3&gt;Recursos para aprofundar&lt;/h3&gt;
+      &lt;ol&gt;
+        &lt;li&gt;&lt;span&gt;Título (EN/PT) — Vídeo — 2020 — &lt;/span&gt;&lt;a href="URL"&gt;Acessar&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;span&gt;Título (EN/PT) — Artigo — 2018 — &lt;/span&gt;&lt;a href="URL"&gt;Acessar&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;span&gt;Universidade/Instituto — Apostila — s/d — &lt;/span&gt;&lt;a href="URL"&gt;Download&lt;/a&gt;&lt;/li&gt;
+      &lt;/ol&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+</exemplo>
+
+<exemplo tipo="bloco_balanco_massa_energia">
+  &lt;section id="balancos"&gt;
+    &lt;h2&gt;7. Balanços de Massa e Energia&lt;/h2&gt;
+    &lt;h3&gt;7.1 Exemplo didático&lt;/h3&gt;
+    &lt;p&gt;Objetivo: estimar a carga necessária para produzir 1 t de FeSiMn com 65% Mn e 17% Si. &lt;/p&gt;
+    &lt;p&gt;Passo 1 (para leigos): explique o que é balanço de massa ...&lt;/p&gt;
+    &lt;p&gt;Passo 2 (técnico): monte as equações de oxigênio/elementos, suposições de perdas de Mn para escória, e calcule consumo específico de redutor.&lt;/p&gt;
+    &lt;div class="recursos"&gt;... links ...&lt;/div&gt;
+  &lt;/section&gt;
+</exemplo>
+
+<exemplo tipo="metodologia_busca">
+  &lt;busca&gt;
+    &lt;estrategia&gt;
+      Para cada seção, realize 2–4 consultas distintas em PT e EN. Combine termos como “ferro silício-manganês processo”, “FeSiMn submerged arc furnace operation”, “Söderberg electrode safety”, “manganese slag chemistry”, “material energy balance silicomanganese”.
+    &lt;/estrategia&gt;
+    &lt;selecao&gt;
+      Prefira domínios acadêmicos/governamentais/associações técnicas. Inclua materiais clássicos (ex.: INFACON, capítulos de livros e artigos de M. Tangstad aplicáveis a SiMn) quando pertinentes.
+    &lt;/selecao&gt;
+    &lt;saida_padrao_link&gt;
+      &lt;li&gt;Título — Idioma [PT/EN] — Tipo [Vídeo/Artigo/Apostila] — Ano — &lt;a href="URL"&gt;Acessar&lt;/a&gt;&lt;/li&gt;
+    &lt;/saida_padrao_link&gt;
+  &lt;/busca&gt>
+</exemplo>
+
+</exemplos>
+
+<criterios_avaliacao>
+<precisao>A explicação técnica e os exemplos numéricos estão corretos para FeSiMn e coerentes entre si?</precisao>
+<completude>O roteiro foi totalmente coberto, com teoria em cada seção e recursos em PT/EN?</completude>
+<formato>HTML5 válido; sumário funcional; blocos “Recursos para aprofundar” padronizados; listas raras e sempre seguidas de explicação e só então links.</formato>
+<eficiencia>Texto objetivo e pedagógico; evite redundâncias; CSS enxuto; sem bibliotecas externas.</eficiencia>
+</criterios_avaliacao>
+
+<loop_melhoria>
+<passo>1) Gere o HTML completo.</passo>
+<passo>2) Valide contra <criterios_avaliacao> e corrija inconsistências técnicas.</passo>
+<passo>3) Revise a linguagem para leigos: adicione analogias e esclareça termos no glossário.</passo>
+<passo>4) Re-execute a busca e substitua links fracos/duplicados; assegure PT/EN em cada seção.</passo>
+<passo>5) Minimize bullets; onde houver, garanta explicação detalhada logo abaixo e, depois, links.</passo>
+<passo>6) Otimize tamanho do HTML mantendo completude.</passo>
+</loop_melhoria>
+
+<output_format>
+Produza um único arquivo HTML5 conforme <restrições>, preenchendo todas as seções do <roteiro_conteudo>. Inclua nos “Recursos para aprofundar” de cada seção 3–8 links pesquisados (PT/EN), com o padrão: Título — Idioma — Tipo — Ano — <a href="URL">Acessar</a>.
+</output_format>
+
+<instrucoes_extras>
+<glossario>
+Mantenha um glossário no final, definindo termos (ex.: basicidade, atividade, zona de coque, tapping, inclusões).
+</glossario>
+<seguranca>
+Destaque avisos de segurança (elétricos/térmicos/gases) em caixas de alerta (<aside class="warning">).
+</seguranca>
+<acessibilidade>
+Use contrastes adequados, <alt> em imagens/diagramas ASCII e navegação por âncoras.
+</acessibilidade>
+</instrucoes_extras>
+</prompt>
